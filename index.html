@@ -3,650 +3,1119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JobConnect | Navin Kumar</title>
+
+<title>JobConnect | Admin Navin Kumar</title>
 
 <style>
+:root {
+  --primary: #5145cd;
+  --secondary: #7867ee;
+  --dark: #17152d;
+  --text: #20243a;
+  --muted: #73768a;
+  --light: #f6f7ff;
+  --white: #ffffff;
+  --border: #e8e9f2;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
 }
-
-html { scroll-behavior: smooth; }
 
 body {
-  background: #f4f7ff;
-  color: #172554;
+  background: var(--light);
+  color: var(--text);
 }
+
+a {
+  text-decoration: none;
+}
+
+/* HEADER */
 
 header {
   background: white;
-  padding: 18px 7%;
+  padding: 17px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 3px 15px #0000000c;
+  box-shadow: 0 3px 18px #17152d12;
 }
 
 .logo {
-  color: #4f46e5;
-  font-size: 26px;
+  font-size: 27px;
   font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--dark);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
 }
 
 nav a {
-  text-decoration: none;
-  color: #334155;
-  margin-left: 22px;
-  font-weight: 600;
+  color: #41435a;
   font-size: 14px;
+  font-weight: 700;
+  transition: 0.3s;
 }
 
-nav a:hover { color: #4f46e5; }
+nav a:hover {
+  color: var(--primary);
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f0efff;
+  border: 1px solid #dedaff;
+  padding: 10px 17px;
+  border-radius: 14px;
+}
+
+.admin-avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #5145cd, #9585ff);
+  color: white;
+  font-size: 21px;
+}
+
+.admin-details small {
+  display: block;
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.admin-details strong {
+  display: block;
+  font-size: 17px;
+  color: var(--dark);
+}
+
+/* HERO */
 
 .hero {
-  background: linear-gradient(120deg,#172554,#4338ca,#6366f1);
+  background: linear-gradient(120deg, #3730a3, #6254dd, #9278f5);
   color: white;
+  padding: 90px 7%;
   text-align: center;
-  padding: 85px 7%;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #ffffff25;
+  border: 1px solid #ffffff45;
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 20px;
 }
 
 .hero h1 {
-  font-size: 45px;
-  margin-bottom: 15px;
+  font-size: clamp(32px, 5vw, 52px);
+  margin-bottom: 17px;
+  line-height: 1.2;
 }
 
 .hero p {
-  color: #e0e7ff;
-  margin-bottom: 30px;
   font-size: 17px;
+  color: #eeecff;
+  margin-bottom: 30px;
 }
 
-.hero span { color: #facc15; }
-
 .search-box {
-  background: white;
   max-width: 850px;
   margin: auto;
   padding: 10px;
-  border-radius: 12px;
+  background: white;
+  border-radius: 13px;
   display: flex;
   gap: 10px;
+  box-shadow: 0 10px 35px #17152d30;
 }
 
 .search-box input {
   flex: 1;
   min-width: 0;
-  padding: 15px;
   border: none;
   outline: none;
+  padding: 15px;
   font-size: 15px;
+  color: #333;
 }
 
 button {
-  background: #4f46e5;
-  color: white;
   border: none;
-  padding: 12px 20px;
   border-radius: 8px;
-  cursor: pointer;
+  padding: 13px 20px;
+  background: var(--primary);
+  color: white;
   font-weight: bold;
-  transition: .2s;
+  cursor: pointer;
+  transition: 0.25s;
 }
 
 button:hover {
-  background: #3730a3;
   transform: translateY(-2px);
+  opacity: 0.9;
 }
 
-.stats {
-  display: flex;
-  justify-content: center;
-  gap: 90px;
-  padding: 35px 15px;
-  background: white;
-  flex-wrap: wrap;
-  text-align: center;
+/* COMMON */
+
+.container {
+  padding: 65px 7%;
 }
 
-.stat h2 {
-  color: #4f46e5;
+.section-heading {
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
   font-size: 30px;
+  margin-bottom: 9px;
 }
 
-.stat p {
-  color: #64748b;
-  margin-top: 5px;
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.6;
 }
-
-section { padding: 65px 7%; }
-
-.section-title {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.section-title h2 {
-  font-size: 32px;
-  margin-bottom: 10px;
-}
-
-.section-title p { color: #64748b; }
 
 .categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-  gap: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .category {
   background: white;
-  padding: 28px 12px;
-  border-radius: 13px;
-  text-align: center;
-  border: 1px solid #e2e8f0;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .3s;
+  color: var(--primary);
+  border: 1px solid #dedaff;
+  border-radius: 30px;
+  padding: 11px 20px;
 }
 
+.category.active,
 .category:hover {
-  transform: translateY(-5px);
-  border-color: #4f46e5;
-  color: #4f46e5;
-  box-shadow: 0 8px 25px #4f46e51a;
-}
-
-.category .emoji {
-  font-size: 32px;
-  display: block;
-  margin-bottom: 12px;
-}
-
-.filter-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 30px;
-}
-
-.filter-buttons button {
-  background: white;
-  color: #334155;
-  border: 1px solid #cbd5e1;
-}
-
-.filter-buttons button:hover,
-.filter-buttons button.active {
-  background: #4f46e5;
+  background: var(--primary);
   color: white;
 }
 
+/* JOB CARDS */
+
 .jobs {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 22px;
 }
 
 .job-card {
   background: white;
   padding: 25px;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  transition: .3s;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  box-shadow: 0 5px 20px #17152d08;
+  transition: 0.3s;
 }
 
 .job-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 30px #00000010;
+  box-shadow: 0 12px 28px #5145cd15;
+}
+
+.job-label {
+  display: inline-block;
+  color: var(--primary);
+  background: #efedff;
+  padding: 7px 12px;
+  font-size: 11px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
 }
 
 .job-card h3 {
-  margin: 16px 0 8px;
-  font-size: 20px;
+  font-size: 19px;
+  margin-bottom: 9px;
 }
 
-.company { color: #64748b; }
-
-.tag {
-  display: inline-block;
-  background: #eef2ff;
-  color: #4f46e5;
-  padding: 7px 11px;
-  border-radius: 6px;
-  font-size: 12px;
-  margin: 5px 4px 5px 0;
+.company {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 16px;
 }
 
-.job-footer {
+.job-info {
+  color: #55596d;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+  white-space: pre-line;
+}
+
+.job-actions {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 18px;
-  gap: 8px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.salary {
-  color: #16a34a;
-  font-weight: bold;
+.apply-btn {
+  flex: 1;
 }
 
-.save {
-  background: #eef2ff;
-  color: #4338ca;
-  padding: 9px 12px;
+.save-btn {
+  background: #efedff;
+  color: var(--primary);
 }
 
-.apply {
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 27px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid var(--border);
+  box-shadow: 0 5px 20px #17152d08;
+}
+
+.stat-icon {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.stat-card h2 {
+  font-size: 34px;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* FORM */
+
+.form-box {
+  max-width: 650px;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  box-shadow: 0 5px 20px #17152d08;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
   width: 100%;
-  margin-top: 18px;
+  padding: 14px;
+  margin-bottom: 16px;
+  border: 1px solid #dedfea;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
 }
 
-.applied {
-  background: #16a34a;
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus {
+  border-color: var(--primary);
+}
+
+.form-box textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-box button {
+  width: 100%;
+}
+
+/* APPLICATIONS */
+
+.application-item {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 17px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  line-height: 1.7;
 }
 
 .empty {
-  text-align: center;
-  grid-column: 1/-1;
-  padding: 30px;
-  color: #64748b;
+  color: var(--muted);
+  padding: 15px 0;
 }
 
-.add-section {
+/* ABOUT */
+
+.about-box {
   background: white;
-  max-width: 650px;
-  margin: auto;
-  padding: 30px;
+  padding: 32px;
+  border: 1px solid var(--border);
   border-radius: 15px;
-  box-shadow: 0 5px 25px #00000008;
+  line-height: 1.9;
+  color: #55596d;
 }
 
-.add-section input,
-.add-section select {
-  width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 15px;
+.about-box strong {
+  color: var(--primary);
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.contact-card {
   background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 25px;
 }
 
-.add-section button { width: 100%; margin-top: 12px; }
-
-.about {
-  background: white;
-  text-align: center;
+.contact-card .icon {
+  font-size: 28px;
+  margin-bottom: 12px;
 }
 
-.about p {
-  max-width: 700px;
-  margin: auto;
-  color: #64748b;
-  line-height: 1.8;
+.contact-card h3 {
+  margin-bottom: 10px;
 }
+
+.contact-card a {
+  color: var(--primary);
+  font-weight: bold;
+  word-break: break-word;
+}
+
+/* FOOTER */
 
 footer {
-  background: #172554;
+  background: var(--dark);
   color: white;
+  padding: 40px 7%;
   text-align: center;
-  padding: 35px 15px;
+  line-height: 2;
 }
 
-footer h2 { color: #818cf8; margin-bottom: 10px; }
+footer h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
 
 footer p {
-  color: #cbd5e1;
-  margin: 8px;
+  color: #c9c7dc;
+  font-size: 14px;
 }
 
-footer a {
-  color: #a5b4fc;
-  text-decoration: none;
+footer strong {
+  color: #a99cff;
 }
 
-@media(max-width:650px) {
+.footer-contact {
+  margin-top: 12px;
+}
+
+.footer-contact a {
+  color: #c6bdff;
+  margin: 0 8px;
+  word-break: break-word;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
   header {
-    padding: 15px;
-    flex-wrap: wrap;
-    gap: 12px;
+    justify-content: center;
   }
 
-  nav a { margin-left: 8px; font-size: 12px; }
+  nav {
+    justify-content: center;
+    gap: 14px;
+  }
 
-  .logo { font-size: 21px; }
+  .admin-profile {
+    margin: auto;
+  }
+}
 
-  .hero { padding: 60px 15px; }
+@media(max-width: 600px) {
+  .hero {
+    padding: 65px 5%;
+  }
 
-  .hero h1 { font-size: 32px; }
+  .hero h1 {
+    font-size: 33px;
+  }
 
-  .search-box { flex-direction: column; }
+  .search-box {
+    flex-direction: column;
+  }
 
-  .search-box button { width: 100%; }
+  .search-box input {
+    width: 100%;
+  }
 
-  section { padding: 45px 15px; }
+  .container {
+    padding: 45px 5%;
+  }
 
-  .stats { gap: 25px; }
+  .section-heading h2 {
+    font-size: 25px;
+  }
 
-  .section-title h2 { font-size: 26px; }
+  .form-box {
+    padding: 20px;
+  }
+
+  .admin-details strong {
+    font-size: 16px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-  <div class="logo">JobConnect.</div>
+
+  <a href="#home" class="logo">
+    Job<span>Connect.</span>
+  </a>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#jobs">Jobs</a>
     <a href="#categories">Categories</a>
     <a href="#add">Post Job</a>
+    <a href="#applications">Applications</a>
+    <a href="#contact">Contact</a>
   </nav>
+
+  <div class="admin-profile">
+    <div class="admin-avatar">👨‍💻</div>
+
+    <div class="admin-details">
+      <small>WEBSITE ADMIN</small>
+      <strong>Navin Kumar</strong>
+    </div>
+  </div>
+
 </header>
 
-<div class="hero" id="home">
-  <h1>Find Your <span>Dream Job</span></h1>
-  <p>Discover opportunities. Connect with companies. Build your future.</p>
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-tag">🚀 Your Career Starts Here</div>
+
+  <h1>Find Your Dream Job Today</h1>
+
+  <p>
+    Discover opportunities, connect with companies and build your future.
+  </p>
 
   <div class="search-box">
-    <input id="searchTitle" placeholder="Job title or keyword">
-    <input id="searchLocation" placeholder="Enter location">
+    <input
+      type="text"
+      id="searchTitle"
+      placeholder="🔍 Job title or keyword"
+    >
+
+    <input
+      type="text"
+      id="searchLocation"
+      placeholder="📍 Location"
+    >
+
     <button onclick="searchJobs()">Search Jobs</button>
   </div>
-</div>
 
-<div class="stats">
-  <div class="stat">
-    <h2 id="jobCount">6</h2>
-    <p>Available Jobs</p>
-  </div>
-  <div class="stat">
-    <h2>50+</h2>
-    <p>Companies</p>
-  </div>
-  <div class="stat">
-    <h2 id="applicationCount">0</h2>
-    <p>Applications</p>
-  </div>
-</div>
+</section>
 
-<section id="categories">
-  <div class="section-title">
-    <h2>Explore Categories</h2>
-    <p>Find opportunities in your favourite field</p>
+<!-- CATEGORIES -->
+
+<section class="container" id="categories">
+
+  <div class="section-heading">
+    <h2>Explore Job Categories</h2>
+    <p>Find opportunities that match your skills and interests.</p>
   </div>
 
   <div class="categories">
-    <div class="category" onclick="filterCategory('Development')">
-      <span class="emoji">💻</span>Development
-    </div>
-    <div class="category" onclick="filterCategory('Design')">
-      <span class="emoji">🎨</span>Design
-    </div>
-    <div class="category" onclick="filterCategory('Marketing')">
-      <span class="emoji">📈</span>Marketing
-    </div>
-    <div class="category" onclick="filterCategory('Data')">
-      <span class="emoji">📊</span>Data Science
-    </div>
-    <div class="category" onclick="filterCategory('Business')">
-      <span class="emoji">💼</span>Business
-    </div>
+    <button class="category active" onclick="filterCategory('All',this)">All Jobs</button>
+    <button class="category" onclick="filterCategory('Development',this)">Development</button>
+    <button class="category" onclick="filterCategory('Design',this)">Design</button>
+    <button class="category" onclick="filterCategory('Marketing',this)">Marketing</button>
+    <button class="category" onclick="filterCategory('Data',this)">Data</button>
   </div>
+
 </section>
 
-<section id="jobs">
-  <div class="section-title">
-    <h2>Latest Job Opportunities</h2>
-    <p>Explore the latest openings and apply today</p>
-  </div>
+<!-- JOBS -->
 
-  <div class="filter-buttons">
-    <button class="active" onclick="showAll()">All Jobs</button>
-    <button onclick="showSaved()">Saved Jobs</button>
-    <button onclick="showApplied()">Applied Jobs</button>
+<section class="container" id="jobs">
+
+  <div class="section-heading">
+    <h2>Latest Job Opportunities</h2>
+    <p>Explore the latest openings and apply for your preferred job.</p>
   </div>
 
   <div class="jobs" id="jobList"></div>
+
 </section>
 
-<section id="add">
-  <div class="section-title">
-    <h2>Post a Job</h2>
-    <p>Add a new job opportunity</p>
+<!-- STATISTICS -->
+
+<section class="container">
+
+  <div class="section-heading">
+    <h2>JobConnect Overview</h2>
+    <p>Track job opportunities and your activity.</p>
   </div>
 
-  <div class="add-section">
-    <input id="newTitle" placeholder="Job Title">
-    <input id="newCompany" placeholder="Company Name">
-    <input id="newLocation" placeholder="Location">
-    <input id="newSalary" placeholder="Salary (e.g. 3-5 LPA)">
+  <div class="stats">
 
-    <select id="newCategory">
-      <option value="Development">Development</option>
-      <option value="Design">Design</option>
-      <option value="Marketing">Marketing</option>
-      <option value="Data">Data Science</option>
-      <option value="Business">Business</option>
-    </select>
+    <div class="stat-card">
+      <div class="stat-icon">💼</div>
+      <h2 id="totalJobs">0</h2>
+      <p>Available Jobs</p>
+    </div>
 
-    <select id="newType">
-      <option>Full Time</option>
-      <option>Part Time</option>
-      <option>Internship</option>
-    </select>
+    <div class="stat-card">
+      <div class="stat-icon">📨</div>
+      <h2 id="totalApplications">0</h2>
+      <p>My Applications</p>
+    </div>
 
-    <button onclick="addJob()">+ Publish Job</button>
+    <div class="stat-card">
+      <div class="stat-icon">❤️</div>
+      <h2 id="totalSaved">0</h2>
+      <p>Saved Jobs</p>
+    </div>
+
   </div>
+
 </section>
 
-<section class="about" id="about">
-  <div class="section-title">
+<!-- POST JOB -->
+
+<section class="container" id="add">
+
+  <div class="section-heading">
+    <h2>Post a New Job</h2>
+    <p>Add a job opportunity to the JobConnect demo portal.</p>
+  </div>
+
+  <div class="form-box">
+
+    <form id="jobForm">
+
+      <input id="jobTitle" type="text" placeholder="Job Title" required>
+
+      <input id="companyName" type="text" placeholder="Company Name" required>
+
+      <input id="jobLocation" type="text" placeholder="Job Location" required>
+
+      <select id="jobCategory" required>
+        <option value="">Select Job Category</option>
+        <option value="Development">Development</option>
+        <option value="Design">Design</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Data">Data</option>
+      </select>
+
+      <input id="jobSalary" type="text" placeholder="Salary (Example: 3-5 LPA)" required>
+
+      <textarea id="jobDescription" placeholder="Job Description" required></textarea>
+
+      <button type="submit">+ Publish Job</button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- APPLICATIONS -->
+
+<section class="container" id="applications">
+
+  <div class="section-heading">
+    <h2>My Applications</h2>
+    <p>See the jobs you have applied for.</p>
+  </div>
+
+  <div id="applicationList"></div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="container" id="about">
+
+  <div class="section-heading">
     <h2>About JobConnect</h2>
+    <p>Connecting talent with opportunities.</p>
   </div>
-  <p>
-    JobConnect is a job portal website designed to help job seekers
-    discover career opportunities and explore different job categories.
-    It provides job searching, saving, applying and job posting features
-    through a simple and user-friendly interface.
-  </p>
+
+  <div class="about-box">
+
+    <p>
+      <strong>JobConnect</strong> is an online job portal project designed
+      to help job seekers discover career opportunities and connect with
+      companies.
+    </p>
+
+    <p>
+      Users can search jobs, filter categories, save opportunities,
+      apply for jobs and publish new job listings.
+    </p>
+
+    <p>
+      <strong>Developed by:</strong> Navin Kumar
+    </p>
+
+    <p>
+      <strong>Qualification:</strong> B.Tech Computer Science & Engineering
+    </p>
+
+    <p>
+      <strong>Technologies:</strong> HTML, CSS and JavaScript
+    </p>
+
+  </div>
+
 </section>
+
+<!-- CONTACT -->
+
+<section class="container" id="contact">
+
+  <div class="section-heading">
+    <h2>Contact Administrator</h2>
+    <p>Get in touch with the JobConnect website administrator.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="contact-card">
+      <div class="icon">👤</div>
+      <h3>Admin Name</h3>
+      <p>Navin Kumar</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="icon">📱</div>
+      <h3>Mobile Number</h3>
+      <a href="tel:+917739095779">+91 7739095779</a>
+    </div>
+
+    <div class="contact-card">
+      <div class="icon">✉️</div>
+      <h3>Email Address</h3>
+      <a href="mailto:navinkumarnavinkumar7442@gmail.com">
+        navinkumarnavinkumar7442@gmail.com
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
 
 <footer>
+
   <h2>JobConnect.</h2>
-  <p>Connecting Talent With Opportunity.</p>
-  <p>Developed by <strong>Navin Kumar</strong></p>
-  <p>B.Tech | Computer Science & Engineering</p>
+
+  <p>Find opportunities. Build your career. Shape your future.</p>
+
+  <p>Designed & Developed by <strong>Navin Kumar</strong></p>
+
+  <div class="footer-contact">
+    <a href="tel:+917739095779">📱 7739095779</a>
+    <a href="mailto:navinkumarnavinkumar7442@gmail.com">✉️ Email</a>
+  </div>
+
   <p>© 2026 JobConnect. All Rights Reserved.</p>
+
 </footer>
 
 <script>
-let jobs = JSON.parse(localStorage.getItem("jcJobs")) || [
-  {id:1,title:"Java Developer Intern",company:"Tech Solutions",location:"Bhopal",salary:"2-4 LPA",category:"Development",type:"Internship"},
-  {id:2,title:"Frontend Developer",company:"WebWorks",location:"Remote",salary:"3-5 LPA",category:"Development",type:"Full Time"},
-  {id:3,title:"UI/UX Designer",company:"Creative Studio",location:"Indore",salary:"3-6 LPA",category:"Design",type:"Full Time"},
-  {id:4,title:"Data Analyst Intern",company:"DataPro",location:"Remote",salary:"2-3 LPA",category:"Data",type:"Internship"},
-  {id:5,title:"Digital Marketing Executive",company:"MarketHub",location:"Bhopal",salary:"2-4 LPA",category:"Marketing",type:"Full Time"},
-  {id:6,title:"Business Development Intern",company:"GrowthX",location:"Delhi",salary:"2-3 LPA",category:"Business",type:"Internship"}
+
+// DEFAULT JOBS
+
+const defaultJobs = [
+  {
+    id: 1,
+    title: "Java Developer Intern",
+    company: "Tech Solutions",
+    location: "Bhopal",
+    category: "Development",
+    salary: "₹10,000/month",
+    description: "Work on Java applications and backend development."
+  },
+  {
+    id: 2,
+    title: "Frontend Developer",
+    company: "WebTech",
+    location: "Remote",
+    category: "Development",
+    salary: "3-5 LPA",
+    description: "Build responsive websites using HTML, CSS and JavaScript."
+  },
+  {
+    id: 3,
+    title: "UI/UX Designer",
+    company: "Creative Studio",
+    location: "Indore",
+    category: "Design",
+    salary: "3-4 LPA",
+    description: "Create user-friendly website and app designs."
+  },
+  {
+    id: 4,
+    title: "Data Analyst Intern",
+    company: "DataWorks",
+    location: "Remote",
+    category: "Data",
+    salary: "₹12,000/month",
+    description: "Analyze data and prepare useful reports."
+  },
+  {
+    id: 5,
+    title: "Digital Marketing Executive",
+    company: "Growth Media",
+    location: "Bhopal",
+    category: "Marketing",
+    salary: "2-3 LPA",
+    description: "Manage digital campaigns and social media."
+  },
+  {
+    id: 6,
+    title: "React Developer Intern",
+    company: "Code Labs",
+    location: "Remote",
+    category: "Development",
+    salary: "₹15,000/month",
+    description: "Develop modern user interfaces using React."
+  }
 ];
 
-let saved = JSON.parse(localStorage.getItem("jcSaved")) || [];
-let applied = JSON.parse(localStorage.getItem("jcApplied")) || [];
-let currentMode = "all";
+// LOCAL STORAGE
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+function getStoredData(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : JSON.parse(value);
+  } catch (error) {
+    return fallback;
+  }
 }
+
+let jobs = getStoredData("jcJobs", defaultJobs);
+let savedJobs = getStoredData("jcSaved", []);
+let applications = getStoredData("jcApplications", []);
+
+let currentCategory = "All";
+let searchTitle = "";
+let searchLocation = "";
+
+// SAVE DATA
 
 function saveData() {
-  localStorage.setItem("jcJobs",JSON.stringify(jobs));
-  localStorage.setItem("jcSaved",JSON.stringify(saved));
-  localStorage.setItem("jcApplied",JSON.stringify(applied));
+  localStorage.setItem("jcJobs", JSON.stringify(jobs));
+  localStorage.setItem("jcSaved", JSON.stringify(savedJobs));
+  localStorage.setItem("jcApplications", JSON.stringify(applications));
 }
 
-function updateStats() {
-  document.getElementById("jobCount").textContent = jobs.length;
-  document.getElementById("applicationCount").textContent = applied.length;
-}
+// RENDER JOBS
 
-function renderJobs(list) {
-  const container = document.getElementById("jobList");
+function renderJobs() {
+
+  const list = document.getElementById("jobList");
+
+  const filtered = jobs.filter(job => {
+
+    const titleMatch =
+      job.title.toLowerCase().includes(searchTitle);
+
+    const locationMatch =
+      job.location.toLowerCase().includes(searchLocation);
+
+    const categoryMatch =
+      currentCategory === "All" ||
+      job.category === currentCategory;
+
+    return titleMatch && locationMatch && categoryMatch;
+
+  });
+
+  list.innerHTML = "";
+
+  if (filtered.length === 0) {
+    list.innerHTML =
+      '<p class="empty">No jobs found. Try another search.</p>';
+  }
+
+  filtered.forEach(job => {
+
+    const isSaved = savedJobs.includes(job.id);
+
+    const card = document.createElement("div");
+    card.className = "job-card";
+
+    const category = document.createElement("span");
+    category.className = "job-label";
+    category.textContent = job.category;
+
+    const title = document.createElement("h3");
+    title.textContent = job.title;
+
+    const company = document.createElement("p");
+    company.className = "company";
+    company.textContent = "🏢 " + job.company;
+
+    const info = document.createElement("p");
+    info.className = "job-info";
+
+    info.textContent =
+      "📍 " + job.location +
+      "\n💰 " + job.salary +
+      "\n\n" + job.description;
+
+    const actions = document.createElement("div");
+    actions.className = "job-actions";
+
+    const apply = document.createElement("button");
+    apply.className = "apply-btn";
+    apply.textContent = "Apply Now";
+    apply.onclick = () => applyJob(job.id);
+
+    const save = document.createElement("button");
+    save.className = "save-btn";
+    save.textContent = isSaved ? "♥ Saved" : "♡ Save";
+    save.onclick = () => toggleSave(job.id);
+
+    actions.append(apply, save);
+
+    card.append(category, title, company, info, actions);
+
+    list.appendChild(card);
+
+  });
+
   updateStats();
 
-  if(list.length === 0) {
-    container.innerHTML = '<div class="empty">No jobs found. Try another search.</div>';
-    return;
-  }
-
-  container.innerHTML = list.map(job => `
-    <div class="job-card">
-      <span class="tag">${escapeHTML(job.type)}</span>
-      <h3>${escapeHTML(job.title)}</h3>
-      <p class="company">${escapeHTML(job.company)}</p>
-
-      <div style="margin-top:12px">
-        <span class="tag">📍 ${escapeHTML(job.location)}</span>
-        <span class="tag">${escapeHTML(job.category)}</span>
-      </div>
-
-      <div class="job-footer">
-        <span class="salary">${escapeHTML(job.salary)}</span>
-        <button class="save" onclick="toggleSave(${Number(job.id)})">
-          ${saved.includes(job.id) ? "♥ Saved" : "♡ Save"}
-        </button>
-      </div>
-
-      <button class="apply ${applied.includes(job.id) ? 'applied' : ''}"
-        onclick="applyJob(${Number(job.id)})">
-        ${applied.includes(job.id) ? "Applied ✓" : "Apply Now"}
-      </button>
-    </div>
-  `).join("");
 }
 
-function setActive(button) {
-  document.querySelectorAll(".filter-buttons button").forEach(b => {
-    b.classList.remove("active");
-  });
-  if(button) button.classList.add("active");
-}
-
-function showAll(button) {
-  currentMode = "all";
-  setActive(button || document.querySelector(".filter-buttons button"));
-  renderJobs(jobs);
-}
-
-function showSaved(button) {
-  currentMode = "saved";
-  setActive(button || document.querySelectorAll(".filter-buttons button")[1]);
-  renderJobs(jobs.filter(j => saved.includes(j.id)));
-}
-
-function showApplied(button) {
-  currentMode = "applied";
-  setActive(button || document.querySelectorAll(".filter-buttons button")[2]);
-  renderJobs(jobs.filter(j => applied.includes(j.id)));
-}
-
-function toggleSave(id) {
-  if(saved.includes(id)) {
-    saved = saved.filter(x => x !== id);
-  } else {
-    saved.push(id);
-  }
-
-  saveData();
-  refresh();
-}
-
-function applyJob(id) {
-  if(applied.includes(id)) {
-    alert("You have already applied for this job!");
-    return;
-  }
-
-  applied.push(id);
-  saveData();
-  refresh();
-  alert("Demo application recorded successfully!");
-}
+// SEARCH JOBS
 
 function searchJobs() {
-  currentMode = "search";
 
-  const title = document.getElementById("searchTitle").value.toLowerCase().trim();
-  const location = document.getElementById("searchLocation").value.toLowerCase().trim();
+  searchTitle =
+    document.getElementById("searchTitle").value.trim().toLowerCase();
 
-  const result = jobs.filter(j =>
-    (j.title.toLowerCase().includes(title) ||
-     j.company.toLowerCase().includes(title) ||
-     j.category.toLowerCase().includes(title)) &&
-    j.location.toLowerCase().includes(location)
-  );
+  searchLocation =
+    document.getElementById("searchLocation").value.trim().toLowerCase();
 
-  setActive(null);
-  renderJobs(result);
-  document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+  renderJobs();
+
+  document.getElementById("jobs").scrollIntoView();
+
 }
 
-function filterCategory(category) {
-  currentMode = "category";
-  setActive(null);
-  renderJobs(jobs.filter(j => j.category === category));
-  document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+// FILTER CATEGORY
+
+function filterCategory(category, button) {
+
+  currentCategory = category;
+
+  document.querySelectorAll(".category").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  renderJobs();
+
 }
 
-function addJob() {
-  const title = document.getElementById("newTitle").value.trim();
-  const company = document.getElementById("newCompany").value.trim();
-  const location = document.getElementById("newLocation").value.trim();
-  const salary = document.getElementById("newSalary").value.trim();
-  const category = document.getElementById("newCategory").value;
-  const type = document.getElementById("newType").value;
+// SAVE JOB
 
-  if(!title || !company || !location || !salary) {
-    alert("Please fill all fields!");
-    return;
+function toggleSave(id) {
+
+  if (savedJobs.includes(id)) {
+
+    savedJobs = savedJobs.filter(item => item !== id);
+
+  } else {
+
+    savedJobs.push(id);
+
   }
 
-  jobs.unshift({
-    id:Date.now(),
-    title,company,location,salary,category,type
-  });
+  saveData();
+  renderJobs();
+
+}
+
+// APPLY JOB
+
+function applyJob(id) {
+
+  if (applications.includes(id)) {
+
+    alert("You have already applied for this job!");
+    return;
+
+  }
+
+  applications.push(id);
 
   saveData();
+  renderApplications();
+  updateStats();
 
-  ["newTitle","newCompany","newLocation","newSalary"].forEach(id => {
-    document.getElementById(id).value = "";
+  alert("Application submitted successfully!");
+
+}
+
+// RENDER APPLICATIONS
+
+function renderApplications() {
+
+  const list = document.getElementById("applicationList");
+
+  list.innerHTML = "";
+
+  if (applications.length === 0) {
+
+    list.innerHTML =
+      '<p class="empty">You have not applied for any jobs yet.</p>';
+
+    return;
+
+  }
+
+  applications.forEach(id => {
+
+    const job = jobs.find(item => item.id === id);
+
+    if (job) {
+
+      const item = document.createElement("div");
+      item.className = "application-item";
+
+      item.textContent =
+        "✅ " + job.title + " | " +
+        job.company + " | " + job.location;
+
+      list.appendChild(item);
+
+    }
+
   });
 
-  currentMode = "all";
-  showAll();
+}
+
+// UPDATE STATISTICS
+
+function updateStats() {
+
+  document.getElementById("totalJobs").textContent =
+    jobs.length;
+
+  document.getElementById("totalApplications").textContent =
+    applications.length;
+
+  document.getElementById("totalSaved").textContent =
+    savedJobs.length;
+
+}
+
+// POST NEW JOB
+
+document.getElementById("jobForm").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const newJob = {
+
+    id: Date.now(),
+
+    title: document.getElementById("jobTitle").value.trim(),
+
+    company: document.getElementById("companyName").value.trim(),
+
+    location: document.getElementById("jobLocation").value.trim(),
+
+    category: document.getElementById("jobCategory").value,
+
+    salary: document.getElementById("jobSalary").value.trim(),
+
+    description: document.getElementById("jobDescription").value.trim()
+
+  };
+
+  jobs.unshift(newJob);
+
+  saveData();
+  renderJobs();
+
+  this.reset();
+
   alert("Job published successfully!");
-  document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
-}
 
-function refresh() {
-  if(currentMode === "saved") showSaved();
-  else if(currentMode === "applied") showApplied();
-  else if(currentMode === "all") showAll();
-}
+  document.getElementById("jobs").scrollIntoView();
 
-renderJobs(jobs);
+});
+
+// INITIAL LOAD
+
+renderJobs();
+renderApplications();
+updateStats();
+
 </script>
 
 </body>
